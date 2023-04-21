@@ -4,7 +4,7 @@ Se você deseja melhorar o processo de desenvolvimento e manutenção do seu con
 Este artigo é para desenvolvedores e tech leads que desejam implementar um Design Pattern em seu projeto que ajudará na construção, manutenção e escalabilidade de seu Contato Inteligente.
 O exemplo que usarei aqui utilizará a plataforma Blip, mas o padrão de projeto pode ser usado com qualquer plataforma que segue o conceito de microsserviços, no qual é possível utilizar a segmentação de grandes responsabilidades em sub-bots com contextos delimitados.
 
-Considerações
+## Considerações
 Para facilitar o entendimento durante a leitura do artigo, colocarei aqui as palavras que usarei e como são comumente definidas, para utilizarmos uma [linguagem ubíqua.](https://engsoftmoderna.info/artigos/ddd.html#:~:text=1.2-,Linguagem%20Ub%C3%ADqua,-Linguagem%20Ub%C3%ADqua%20%28ou)
 Contato Inteligente: Chatbot, bot - uma solução que entrega o valor via automação de fluxo de conversa.
 Sub-bots: Skills ou serviços menores que juntos formam um único contato inteligente com todas as habilidades divididas em contextos menores. O conjunto de um ou mais sub-bots compõem o que chamo de chatbot (contato inteligente).
