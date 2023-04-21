@@ -1,6 +1,8 @@
 Se você deseja melhorar o processo de desenvolvimento e manutenção do seu contato inteligente ou chatbot de acordo com sua cultura, este artigo é para você.
 
-# Antes de iniciar
+# Introdução
+
+## Antes de iniciar
 Este artigo é para desenvolvedores e tech leads que desejam implementar um Design Pattern em seu projeto que ajudará na construção, manutenção e escalabilidade de seu Contato Inteligente.
 O exemplo que usarei aqui utilizará a plataforma Blip, mas o padrão de projeto pode ser usado com qualquer plataforma que segue o conceito de microsserviços, no qual é possível utilizar a segmentação de grandes responsabilidades em sub-bots com contextos delimitados.
 
@@ -10,15 +12,15 @@ Contato Inteligente: Chatbot, bot - uma solução que entrega o valor via au
 Sub-bots: Skills ou serviços menores que juntos formam um único contato inteligente com todas as habilidades divididas em contextos menores. O conjunto de um ou mais sub-bots compõem o que chamo de chatbot (contato inteligente).
 Design Pattern: Pattern - padrão de desenvolvimento, padrão de projeto; o padrão atual sendo apresentado neste artigo.
 
-Visão geral
+## Visão geral
 Esse Pattern vem sendo implementado, estudado e testado por mim pelos últimos 12 meses. Durante esse tempo, pude ajustar e validar o que funciona e o que não funciona. Ele está maduro e, inclusive, está implementado no projeto em que estou trabalhando atualmente e tem funcionado bem para nós.
 Durante o artigo, trarei alguns exemplos positivos e negativos para, ao final, você avaliar e ver se faz sentido para sua solução.
 O foco desse Pattern é tratar alguns dos assuntos mais complicados e chatos que vejo durante a evolução de um chatbot em que não se segue um padrão de desenvolvimento. Especificamente, quando se trata de transições de sub-bots para atribuição de suas devidas responsabilidades.
 
-Resumo
+## Resumo
 O propósito do Pattern, resumidamente, é solucionar os problemas de transição entre os sub-bots e diminuir o atrito de um ambiente poluído de blocos utilizados no processo. Ele ajuda a manter um melhor design de código e organização em um sub-bot utilizando do bom e velho [Clean Code](https://gist.github.com/wojteklu/73c6914cc446146b8b533c0988cf8d29) na solução, separando responsabilidades para quem é responsável por executar determinada tarefa e melhorando a reusabilidade dos fluxos, possibilitando melhor manutenção, escalabilidade e evolução.
 
-Contexto
+## Contexto
 Durante todos esses anos trabalhando com o desenvolvimento de contatos inteligentes, tive a oportunidade de trabalhar com muitas soluções que eu considerava boas, mas que, ao longo da vida do chatbot, iam perdendo a qualidade, tanto em chatbots iniciados do zero ou já desenvolvidos, em que seriam implementadas features sem qualquer tipo de acompanhamento de evolução. Em um determinado momento, sempre acabava sendo necessário comunicar ao GP ou PM que seria necessário fazer a refatoração, pois estava inviável adicionar mais features, ajustar ou até mesmo dar suporte.
 Lembro uma vez em que estava tentando resolver uma issue(problema) em um dos chatbots do projeto em que estava e passei quase um mês tentando encontrar e resolver o problema. O chatbot havia crescido sem nenhum tipo de controle nem padrão e já tinha passado na mão de vários desenvolvedores. Foi então que comecei a estudar o caso e me aprofundar para tentar entender o porquê de acontecerem coisas assim. Não foi difícil achar a resposta, visto o conjunto de processos de desenvolvimento que existiam e não eram praticados pelos desenvolvedores.
 Então, pude notar quatro itens no padrão desses problemas, resumidamente:
@@ -30,7 +32,7 @@ Falta de um padrão de desenvolvimento.
 Eu poderia começar pelo item número 1, mas o artigo ficaria muito extenso. Pretendo trazer estudos mais aprofundados de cada item e sugestões de novos padrões futuramente. No momento, falarei do quarto item: O padrão de desenvolvimento.
 O padrão vem para atuar exatamente nesse ponto da dor, ajudar a manter e escalar o chatbot em larga escala e diminuir os atritos durante sua evolução ao longo dos anos, atuando fortemente no ponto entre transição de muitos sub-bots.
 
-Sobre o nome
+## Sobre o nome
 Acredito que entender o nome do padrão é fundamental para entendermos a abstração que ele carrega da solução que ele se propõe.
 Dynamic: palavra vinda do inglês, que significa dinâmico.
 Homing: em sua tradução literal, quer dizer "teleguiado". Por exemplo: "A SpaceX tem um foguete com um sistema avançado de homing, que permite que o foguete saia de sua origem para o seu destino e depois volte novamente para sua origem de forma independente".
@@ -38,7 +40,7 @@ O Pattern é basicamente isso, mas de forma dinâmica, como o nome sugere.
 Utilizando o mesmo exemplo da frase acima, ficaria algo assim: "A SpaceX tem um foguete com um sistema avançado de homing, que permite que o foguete saia da sua origem para o seu destino de forma independente. Caso necessário, no momento de retornar à origem, ele pode alterar sua antiga origem, indo para outro caminho. Caso não seja necessário, ele volta para origem inicial".
 No nosso caso, o foguete é o nosso chatbot.
 
-Aplicabilidade
+## Aplicabilidade
 Entendido o porquê do nome, agora vamos ao exemplo, podendo ser usado das seguintes maneiras:
 Um sistema de homing dinâmico, que permite que o chatbot saia de um ponto de conversa (um estado/bloco de conversa), vá até um destino em outro sub-bot em um ponto de conversa e volte para sua origem.
 Ao sair da sua origem de conversa e chegar em seu destino da primeira vez, ele pode alterar novamente seu novo destino e, ao invés de voltar para sua origem inicial, ele vai para outro ponto de conversa, possibilitando fazer isso por quantas vezes forem necessárias.
