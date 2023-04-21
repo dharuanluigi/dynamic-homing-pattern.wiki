@@ -1,7 +1,6 @@
-Dynamic Homing Pattern - O Design Pattern para chatbot [Introdução]
 Se você deseja melhorar o processo de desenvolvimento e manutenção do seu contato inteligente ou chatbot de acordo com sua cultura, este artigo é para você.
 
-Antes de iniciar
+# Antes de iniciar
 Este artigo é para desenvolvedores e tech leads que desejam implementar um Design Pattern em seu projeto que ajudará na construção, manutenção e escalabilidade de seu Contato Inteligente.
 O exemplo que usarei aqui utilizará a plataforma Blip, mas o padrão de projeto pode ser usado com qualquer plataforma que segue o conceito de microsserviços, no qual é possível utilizar a segmentação de grandes responsabilidades em sub-bots com contextos delimitados.
 
