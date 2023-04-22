@@ -1,0 +1,1 @@
+Está documentação irá explicar com detalhes, como implementar o tipo de direcionamento O.D.R. O primeiro tipo e o mais simples do Design Pattern.
